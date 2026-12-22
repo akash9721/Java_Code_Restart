@@ -1,0 +1,27 @@
+->"what is virtual thread"
+Java 21 Virtual Threads are lightweight JVM-managed threads that allow us to execute a large number of concurrent tasks
+using a relatively small number of OS threads. When a Virtual Thread encounters a supported blocking operation,
+the JVM can park and unmount it from its Carrier Thread, allowing that Carrier Thread to execute another Virtual Thread.
+Once the blocking operation completes, the Virtual Thread becomes runnable and gets scheduled again.
+
+->"""""""""""""""""""""""
+Final interview revision: Remember these 10 points
+1. Virtual Thread: A lightweight Java thread introduced as a standard feature in Java 21.
+
+2. Platform Thread: A traditional Java thread backed by an OS thread.
+
+3. Carrier Thread: A Platform Thread that executes a Virtual Thread.
+
+4. Mounting: Assigning a Virtual Thread to a Carrier Thread for execution.
+
+5. Unmounting: Releasing a Carrier Thread when a Virtual Thread suspends execution.
+
+6. Parking: Temporarily suspending a Virtual Thread until an operation completes or another event occurs.
+
+7. Stack: Virtual Thread execution state is maintained in heap-managed stack chunks, not in a dedicated native stack.
+
+8. Scheduler: JVM uses a scheduler based on ForkJoinPool to schedule Virtual Threads onto Carrier Threads.
+
+9. I/O-bound: Virtual Threads are especially useful because they can release Carrier Threads while waiting for supported blocking operations.
+
+10. CPU-bound: Virtual Threads don't make CPU-intensive operations faster because CPU execution capacity is still limited by available cores.

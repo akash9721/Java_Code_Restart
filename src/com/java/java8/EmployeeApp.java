@@ -203,10 +203,9 @@ System.out.println("LEVEL 3 – ADVANCED (Nested Grouping, Partitioning, Complex
 				System.out.println("less than 30 employees:"+lessThan30);
 
 				System.out.println("\n28. Employee names grouped by department");
-				Map<String, List<Employee>> empNameGrpByDept = emp.stream()
-						.collect(Collectors.groupingBy(Employee::getDepartment));
-				empNameGrpByDept.forEach((dept,namesLists)->
-						System.out.println(dept+" ->: "+namesLists.stream().map(Employee::getName).toList()));
+		        Map<String, List<Employee>> listmap = emp.stream().collect(Collectors.groupingBy(Employee::getDepartment));
+				listmap.forEach((dept,empAll)->
+						System.out.println(dept + " " + empAll.stream().map(Employee::getName).toList()));
 
 		System.out.println("\n29. Sort employees by department then by salary");
 				emp.stream()
